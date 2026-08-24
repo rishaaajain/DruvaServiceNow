@@ -6,15 +6,15 @@
         <sys_created_by>drvconnector</sys_created_by>
         <sys_created_on>2019-09-18 16:45:32</sys_created_on>
         <sys_id>57f89a18db8c081000ff400e0b9619fd</sys_id>
-        <sys_mod_count>135336</sys_mod_count>
+        <sys_mod_count>135337</sys_mod_count>
         <sys_name/>
         <sys_package display_value="Druva" source="x_druva_druva">0fea229edb22770098811e13399619de</sys_package>
         <sys_policy/>
         <sys_scope display_value="Druva">0fea229edb22770098811e13399619de</sys_scope>
         <sys_update_name>x_druva_druva_configuration_57f89a18db8c081000ff400e0b9619fd</sys_update_name>
         <sys_updated_by>system</sys_updated_by>
-        <sys_updated_on>2026-08-14 09:02:14</sys_updated_on>
+        <sys_updated_on>2026-08-24 07:21:14</sys_updated_on>
         <type>scheduler</type>
-        <value>2026-08-15T09:01:14.692Z</value>
+        <value>2026-08-25T07:20:14.209Z</value>
     </x_druva_druva_configuration>
 </record_update>
