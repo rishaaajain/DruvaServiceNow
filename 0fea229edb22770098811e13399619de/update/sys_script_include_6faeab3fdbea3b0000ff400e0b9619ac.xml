@@ -23,21 +23,26 @@ DruvaEngine.prototype = Object.extendsObject(global.AbstractAjaxProcessor, {
 /*******************************************************************************************************************************************************
  <summary>
  Created By : Aman Jaiswal
- Purpose : To store the client key and secretKey in configruation Table.
- Modified Date : 24-08-2019
+ Purpose : To store the client key, secretKey and endpoint URL in configruation Table.
+ Modified Date : 08-08-2026
  Description : This method is calling an 'GetToken' API. If client key and secret key is valid, then we are storing these in configuration table. Additionally, we are returning response body from this method even if the result of     an API is success/failure.
  </summary>
  <param name="clientKey">clientKey</param> 
  <param name="secretKey">secretKey </param>
+ <param name="endpointUrl">endpointUrl</param>
  <returns type="string">response body </returns>
  
  *******************************************************************************************************************************************************/
 	
-	getToken: function(clientKey,secretKey) {
+	getToken: function(clientKey,secretKey,endpointUrl) {
 		try { 
 			//Rest Message => DruvaAuthentication =>GetToken('https://apis.druva.com/token')
 			var request = new sn_ws.RESTMessageV2('x_druva_druva.DruvaAuthentication', 'GetToken');
 			request.setHttpMethod("post");
+			if(endpointUrl){
+				var domain = String(endpointUrl).replace(/^https?:\/\//i, '').replace(/\/+$/, '');
+                request.setStringParameterNoEscape('druva_domain', domain);
+			}
 			request.setRequestHeader("authorization",'Basic ' + gs.base64Encode(clientKey + ':' + secretKey));
 
 			var response = request.execute();
@@ -52,6 +57,8 @@ DruvaEngine.prototype = Object.extendsObject(global.AbstractAjaxProcessor, {
 							rec.value=gs.base64Encode(secretKey);
 						else if (rec.getValue('key')=='client_key')
 							rec.value= clientKey;
+						else if (rec.getValue('key') == 'endpoint_url')
+                            rec.value = endpointUrl;
 						var updateResult = rec.update();
 
 						gs.info(
@@ -64,6 +71,9 @@ DruvaEngine.prototype = Object.extendsObject(global.AbstractAjaxProcessor, {
 							', error=' + rec.getLastErrorMessage()
 						);
 					}
+					if (endpointUrl) {
+                        this._upsertConfigurationValue('endpoint_url', endpointUrl, 'Auth');
+                    }
 					httpResponseBody = response.getBody();
 				}
 				else {
@@ -84,7 +94,7 @@ DruvaEngine.prototype = Object.extendsObject(global.AbstractAjaxProcessor, {
  Modified Date : 24-08-2019
  Description :This method is called by UI page if sysparm_setParam is exists, otherwise it is called from FetchAlerts(Scheduled Script Execution) and return access token.
  </summary>
- <param name="sysparm_setParam">sysparm_setParam has a json value in which we pass clientkey and secret_key</param> 
+ <param name="sysparm_setParam">sysparm_setParam has a json value in which we pass endpoint_url,clientkey and secret_key</param> 
  <returns type="string">access token </returns>
  
  *******************************************************************************************************************************************************/
@@ -95,7 +105,7 @@ DruvaEngine.prototype = Object.extendsObject(global.AbstractAjaxProcessor, {
 			var jsonData = JSON.parse(this.getParameter('sysparm_setParam'));
 
 			if(jsonData.hasOwnProperty("uidatasource")){
-				response = this.getToken(jsonData.client_key,jsonData.secret_key);
+                response = this.getToken(jsonData.client_key, jsonData.secret_key, jsonData.endpoint_url);
 				return response;
 			}
 		}
@@ -107,7 +117,7 @@ DruvaEngine.prototype = Object.extendsObject(global.AbstractAjaxProcessor, {
 			while(rec.next()) {
 				configurationRecord[rec.getValue('key')] = rec.getValue('value');
 			}
-			response = JSON.parse(this.getToken(configurationRecord.client_key,gs.base64Decode(configurationRecord.secret_key)));
+			response = JSON.parse(this.getToken(configurationRecord.client_key,gs.base64Decode(configurationRecord.secret_key),configurationRecord.endpoint_url));
 			if(response.hasOwnProperty("access_token") && response.hasOwnProperty("access_token")!=""){
 				return response.access_token;
 			}
@@ -131,6 +141,10 @@ DruvaEngine.prototype = Object.extendsObject(global.AbstractAjaxProcessor, {
 	getAlert: function(accessToken,configurationRecord){
 		try { 
 			var requestBackupFailures = new sn_ws.RESTMessageV2('x_druva_druva.DruvaBackupFailures', 'BackupFailures');
+			if (configurationRecord.endpoint_url) {
+                var domain = String(configurationRecord.endpoint_url).replace(/^https?:\/\//i, '').replace(/\/+$/, '');
+                requestBackupFailures.setStringParameterNoEscape('druva_domain', domain);
+            }
 			requestBackupFailures.setQueryParameter("failureNumberSinceLastSuccess",configurationRecord.failureNumberSinceLastSuccess);
 			gs.info("failureNumberSinceLastSuccess " + configurationRecord.failureNumberSinceLastSuccess);
 			if(configurationRecord.maxGeneratedOn == null || configurationRecord.maxGeneratedOn==""){ // setting maxGeneration and minGeneration value
@@ -554,14 +568,14 @@ DruvaEngine.prototype = Object.extendsObject(global.AbstractAjaxProcessor, {
         <sys_created_by>drvconnector</sys_created_by>
         <sys_created_on>2019-07-17 06:26:14</sys_created_on>
         <sys_id>6faeab3fdbea3b0000ff400e0b9619ac</sys_id>
-        <sys_mod_count>700</sys_mod_count>
+        <sys_mod_count>701</sys_mod_count>
         <sys_name>DruvaEngine</sys_name>
         <sys_package display_value="Druva" source="x_druva_druva">0fea229edb22770098811e13399619de</sys_package>
         <sys_policy>read</sys_policy>
         <sys_scope display_value="Druva">0fea229edb22770098811e13399619de</sys_scope>
         <sys_update_name>sys_script_include_6faeab3fdbea3b0000ff400e0b9619ac</sys_update_name>
         <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2026-07-27 05:27:53</sys_updated_on>
+        <sys_updated_on>2026-08-24 07:28:02</sys_updated_on>
     </sys_script_include>
     <sys_es_latest_script action="INSERT_OR_UPDATE">
         <id>6faeab3fdbea3b0000ff400e0b9619ac</id>

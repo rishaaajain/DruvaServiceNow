@@ -31,7 +31,8 @@ authApp.controller("authController",function ($scope,$http) {
 	$scope.channelTypes = [];
 	$scope.channelType = null;
 	$scope.setResourceNameAsCI = false;
-	
+	$scope.endpointurl = ''; // Model variable initialization
+
 	$scope.responseParse = function(response) {
 		$scope.tblName='';
 		if(response!=undefined){
@@ -58,6 +59,9 @@ authApp.controller("authController",function ($scope,$http) {
 								$scope.tblName = map.tblname;
 								$scope.isConfigure = true;
 								switch(map.key){
+									case 'endpoint_url':
+        								$scope.endpointurl = map.value;
+        								break;
 									case 'user':
 										gel('sys_display.user_lookup').value = map.label;
 										gel('user_lookup').value= map.value;
@@ -328,6 +332,7 @@ authApp.controller("authController",function ($scope,$http) {
 		durvaEngine.addParam("sysparm_name","authenticateClient");
 		durvaEngine.addParam('sysparm_tableName', 'x_druva_druva_configuration');
 		var setParam = {
+			"endpoint_url":$scope.endpointurl,
 			"client_key":$scope.clientid,
 			"secret_key":$scope.secretkey,
 			"condition":'type,Auth',
@@ -560,6 +565,12 @@ authApp.directive('modal', function ($compile) {
 										<img src="loginlogo.png" height="50" width="200" class="mt-2"/>
 									</div>
 									<form class="mt-5" name="loginForm">
+									<!-- NEW TEXT FIELD ADDED HERE ABOVE CLIENT ID -->
+                                        <div class="form-group" ng-class="{'has-error': loginForm.endpointurl.$invalid ${AND} loginForm.endpointurl.$dirty, 'has-success': loginForm.endpointurl.$valid }">
+                                            <label>Endpoint URL<span class="required">*</span></label>
+                                            <input type="text" id="endpointurl" class="fadeIn first login-input" name="endpointurl" ng-model="endpointurl" placeholder="Endpoint URL" ng-required="true"/>
+                                            <p style="color:red; font-size: 16px" ng-if="loginForm.endpointurl.$invalid ${AND} loginForm.endpointurl.$dirty">Please enter a valid Endpoint URL</p>
+                                        </div>
 										<div class="form-group" ng-class="{'has-error': loginForm.clientid.$invalid ${AND} loginForm.clientid.$dirty, 'has-success': loginForm.clientid.$valid }">
 											<label>Client ID<span class="required">*</span></label>
 											<input type="text" id="clientid" class="fadeIn second login-input" name="clientid" ng-model="clientid" placeholder="Client ID" ng-required="true"/>
@@ -761,14 +772,14 @@ authApp.directive('modal', function ($compile) {
         <sys_created_by>admin</sys_created_by>
         <sys_created_on>2025-07-14 10:49:37</sys_created_on>
         <sys_id>fc9b21643bf62250e424d48e53e45a3a</sys_id>
-        <sys_mod_count>25</sys_mod_count>
+        <sys_mod_count>27</sys_mod_count>
         <sys_name>Configurations</sys_name>
         <sys_package display_value="Druva" source="x_druva_druva">0fea229edb22770098811e13399619de</sys_package>
         <sys_policy/>
         <sys_scope display_value="Druva">0fea229edb22770098811e13399619de</sys_scope>
         <sys_update_name>sys_ui_page_fc9b21643bf62250e424d48e53e45a3a</sys_update_name>
         <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2026-07-27 10:32:57</sys_updated_on>
+        <sys_updated_on>2026-08-24 07:24:05</sys_updated_on>
     </sys_ui_page>
     <sys_es_latest_script action="INSERT_OR_UPDATE">
         <id>fc9b21643bf62250e424d48e53e45a3a</id>

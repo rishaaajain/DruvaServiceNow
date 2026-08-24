@@ -11,20 +11,20 @@
         <oauth2_profile/>
         <protocol_name/>
         <qualified_name>DruvaBackupFailures [ BackupFailures ]</qualified_name>
-        <rest_endpoint>https://apis.druva.com/phoenix/alerts/v1/orgs/0/alerts/jobs/backupFailures?${failureNumberSinceLastSuccess,maxGeneratedOn,minGeneratedOn,pageToken}</rest_endpoint>
+        <rest_endpoint>https://${druva_domain}/phoenix/alerts/v1/orgs/0/alerts/jobs/backupFailures?${failureNumberSinceLastSuccess,maxGeneratedOn,minGeneratedOn,pageToken}</rest_endpoint>
         <rest_message display_value="DruvaBackupFailures">2cd43ce0db63374098811e133996192e</rest_message>
         <sys_class_name>sys_rest_message_fn</sys_class_name>
         <sys_created_by>drvconnector</sys_created_by>
         <sys_created_on>2019-08-25 12:07:31</sys_created_on>
         <sys_id>ab333d2cdbe3374098811e133996199d</sys_id>
-        <sys_mod_count>12</sys_mod_count>
+        <sys_mod_count>13</sys_mod_count>
         <sys_name>BackupFailures</sys_name>
         <sys_package display_value="Druva" source="x_druva_druva">0fea229edb22770098811e13399619de</sys_package>
         <sys_policy/>
         <sys_scope display_value="Druva">0fea229edb22770098811e13399619de</sys_scope>
         <sys_update_name>sys_rest_message_fn_ab333d2cdbe3374098811e133996199d</sys_update_name>
         <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2025-03-27 10:39:42</sys_updated_on>
+        <sys_updated_on>2026-08-24 07:30:19</sys_updated_on>
         <use_auth_mid_server/>
         <use_basic_auth>false</use_basic_auth>
         <use_mid_server/>
